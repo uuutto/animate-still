@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="看看风、水和雪如何在插画里循环。可离线查看的 Codex 插画微动教程，附提示词、练习素材和脚本。">
+<title>让一张插画轻轻动起来 · 插画微动手记</title>
+<meta property="og:title" content="插画微动手记 · 让一张插画轻轻动起来">
+<meta property="og:description" content="看三幅插画如何动起来，按画面生成提示词，再用一场窗外的雨练习分层和循环。">
+<meta property="og:image" content="https://uuutto.github.io/animate-still/assets/cover.jpg">
+<link rel="stylesheet" href="style.css">
+</head><body id="top">
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="down" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></g></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="cp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="7" width="12" height="14" rx="2"/><path d="M15 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></g></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
+<symbol id="start" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3l15 9-15 9z"/></symbol>
+</defs></svg>
+<header class="sleeve">
+  <a class="brand" href="#top"><svg viewBox="0 0 48 44" aria-hidden="true"><circle cx="26" cy="16" r="13" fill="currentColor"/><path d="M5 21q8-6 19-1t19-1" stroke="var(--bg)" stroke-width="4" fill="none"/><g stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M2 26q8-6 21-1t23-1M4 33q8-6 19-1t19-1M11 39q5-3 12 0t12 0"/></g></svg>插画微动手记</a>
+  <nav aria-label="教程目录"><a href="#how">制作步骤</a><a href="#prompt">提示词</a><button class="navdown row" data-download><svg width="17" height="17" aria-hidden="true"><use href="#down"/></svg>下载工具包</button></nav>
+</header>
+<noscript>请用支持 JavaScript 的浏览器查看动图，或<a href="https://github.com/uuutto/animate-still">打开 GitHub 仓库</a>获取提示词和示例。</noscript>
+<main>
+<section class="sleeve hero" aria-labelledby="title">
+ <div class="info">
+  <div class="tag">CODEX &nbsp;/&nbsp; GPT-6.3 ASTRA</div>
+  <h1 id="title">让一张插画<br><em>轻轻<svg viewBox="0 0 150 10" aria-hidden="true"><path d="M1 6 Q60 -1 126 3 L149 6 Q73 3 6 9Z" fill="currentColor"/></svg></em>动起来。</h1>
+  <p class="lead">风吹起发梢，水面泛起涟漪。<br>给 Codex 一张原图，用代码做一段局部循环动画。</p>
+  <div class="actions">
+    <a class="cta" href="#prompt">用我的图试试<svg width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="link" href="#how">看制作步骤 <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="portfolio">
+   <div class="line">切换案例</div>
+   <div class="previews" role="group" aria-label="切换案例">
+     <button class="case" data-id="pond" aria-pressed="true"><img alt=""><span><b>01</b>风过荷塘</span></button>
+     <button class="case" data-id="snow" aria-pressed="false"><img alt=""><span><b>02</b>雪暮道口</span></button>
+     <button class="case" data-id="race" aria-pressed="false"><img alt=""><span><b>03</b>赛道风起</span></button>
+   </div>
+  </div>
+ </div>
+ <div class="gallery">
+  <figure class="art">
+   <div class="label" aria-hidden="true"><em id="num">01</em><i></i><strong id="titleSide">风过荷塘</strong></div>
+   <div class="canvas" id="canvas" data-scene="pond">
+    <video id="movie" muted playsinline loop preload="auto" aria-label="风过荷塘，8 秒循环"></video>
+    <img alt="原画" id="still" hidden>
+   </div>
+   <div class="controls">
+    <button class="play" id="play" aria-label="播放"><svg width="18" height="18"><use href="#start"/></svg></button>
+    <input class="scrub" aria-label="预览进度（秒）" id="scrub" type="range" min="0" max="8" step="0.01" value="0">
+    <time id="clock">0.0 / 8s</time>
+    <div class="toggle" role="group" aria-label="对照观看"><button id="raw" aria-pressed="false">原图</button><button id="film" aria-pressed="true">动画</button></div>
+   </div>
+   <figcaption class="caption" id="note" aria-live="polite">两束头发一前一后扬起，水纹绕过静止的荷梗。</figcaption>
+  </figure>
+ </div>
+</section>
+<section class="band" id="how">
+ <div class="sleeve grid">
+  <figure class="bay">
+   <div class="baybar"><strong>港湾夜雨</strong>
+    <div class="toggle" id="modes" role="group" aria-label="港湾夜雨图层">
+     <button data-view="pic" aria-pressed="false">原图</button><button data-view="mask" aria-pressed="true">运动范围</button><button data-view="clip" aria-pressed="false">成片</button>
+    </div>
+   </div>
+   <div class="wide">
+    <video id="bay" muted loop playsinline preload="none" aria-label="雨、热气和眨眼，10 秒循环" hidden></video>
+    <img id="bayPic" alt="港湾夜雨原图，窗边有一杯热茶和一位侧脸望向窗外的人">
+    <img id="mask" alt="玻璃区域扣除了前景的茶杯和衣袖，杯口上方和眼睑处单独标色">
+   </div>
+   <figcaption class="legend"><span><i style="--dot:#37caf3"></i>玻璃</span><span><i style="--dot:#ffb54b"></i>热气</span><span><i style="--dot:#ff4d95"></i>眼睑</span><span class="mono" id="bayLength">10s · 30 fps</span><button id="bayPlay" hidden>暂停</button></figcaption>
+  </figure>
+  <div>
+   <div class="kicker">01 <span>制作步骤</span></div>
+   <h2>先想好，哪里不动？</h2>
+   <ol class="steps">
+    <li><strong>圈出运动范围</strong><p>切到「运动范围」，看青色区域的下沿。雨丝被杯子和衣袖挡住，透过杯柄的空隙又能看见。这张标出边界的图就是遮罩。</p></li>
+    <li><strong>分层做动作</strong><p>让 Codex 在底图上分别画雨、热气和眼睑。雨往下落，热气从杯口升起，越高越淡。点击「成片」，留意第 2 秒附近的眨眼。</p></li>
+    <li><strong>让结尾接回开头</strong><p>这段练习长 10 秒，每秒 30 帧。第 300 帧回到第 0 帧的状态，实际只写第 0 到 299 帧。连看两轮，检查雨丝有没有跳动或停顿。</p></li>
+   </ol>
+  </div>
+ </div>
+</section>
+<section id="prompt" class="sleeve grid">
+ <div>
+  <div class="kicker">02 <span>换成你的图</span></div>
+  <h2>写下想动的细节</h2>
+  <p class="desc">在能读图、写文件和运行代码的 Codex 会话里打开项目，附上你的插画，再粘贴提示词。拿不准动哪里，就选「自动看图」。</p>
+  <fieldset><legend>你的画面里有什么？</legend>
+   <div class="chips" id="choose">
+    <button data-key="auto" aria-pressed="true">自动看图</button>
+    <button data-key="pond" aria-pressed="false">临水微风</button>
+    <button data-key="snow" aria-pressed="false">冬日飘雪</button>
+    <button data-key="race" aria-pressed="false">迎风的旗</button>
+    <button data-key="bay" aria-pressed="false">窗边雨景</button>
+   </div>
+  </fieldset>
+  <fieldset><legend>循环时长</legend>
+   <div class="chips" id="duration"><button data-sec="6" aria-pressed="false">6 秒</button><button data-sec="8" aria-pressed="true">8 秒</button><button data-sec="10" aria-pressed="false">10 秒</button></div>
+  </fieldset>
+  <p id="explain">让 Codex 看图选动作。第一次可以只试一处，例如发梢随风轻摆，背景的直线保持笔直。</p>
+ </div>
+ <div id="outbox">
+  <div class="row"><label for="output">发给 Codex</label><span class="faded">可编辑，切换选项会重填</span></div>
+  <textarea id="output" spellcheck="false"></textarea>
+  <div class="row">
+   <button class="link" id="txt"><svg width="17" height="17" aria-hidden="true"><use href="#down"/></svg>保存为 TXT</button>
+   <button class="cta" id="copy"><svg width="18" height="18" aria-hidden="true"><use href="#cp"/></svg>复制提示词</button>
+  </div>
+ </div>
+</section>
+<section class="sleeve" id="kit">
+ <div>
+  <div class="kicker">03 <span>动手复现</span></div>
+  <h2>从一场小雨开始</h2>
+  <p class="desc">工具包里有《港湾夜雨》的底图、透明遮罩和渲染脚本，还有通用提示词、Codex 技能和接缝检查工具。解压后打开「先读我.md」，试着把雨量调到 60%。</p>
+  <div class="downloads">
+   <button class="cta get" data-download><svg width="19" height="19" aria-hidden="true"><use href="#down"/></svg>下载工具包 <span class="mono" id="size">ZIP</span></button>
+   <button class="link" id="offline"><svg width="17" height="17" aria-hidden="true"><use href="#down"/></svg>保存离线教程</button>
+  </div>
+  <p class="fineprint">练习环境用 Python 3.10+ 和 FFmpeg，安装依赖时可能需要联网。</p>
+ </div>
+ <div>
+  <details open><summary>换一张图，哪些步骤可以复用？</summary><p>选动作、画遮罩、分层合成、检查循环，这四步都可以复用。每张图要重新找轮廓、固定点和遮挡。把新图直接改名覆盖练习底图，雨丝可能会落到人物脸上。</p></details>
+  <details><summary>预览有重影，怎么让 Codex 改？</summary><p>指出位置和发生时机。例如「右上发梢抬起来时，天空还留着旧轮廓。请先补齐被头发挡住的天空，再把发丝叠回去。保留现在的眼睛和水面。」</p></details>
+  <details><summary>想经常用这套流程，怎么开始？</summary><p>用 Codex 打开解压后的文件夹，附图并发送「请读取 animate-still/SKILL.md，按它的步骤把这张图做成局部循环动画」。只想尝试一次，复制上面的提示词即可。</p></details>
+  <details><summary>可以直接转发这份教程吗？</summary><p>可以分享<a href="https://uuutto.github.io/animate-still/">在线教程链接</a>。离线版是一份独立的 HTML 文件，内嵌压缩预览和工具包。工具包只含《港湾夜雨》的练习底图。分享其他插画和成片前，请确认素材的使用范围。</p></details>
+ </div>
+</section>
+</main>
+<footer class="sleeve"><span>本地代码实作 · 灵感来自 <a href="https://x.com/shironagasu_ai/status/2105793357452829056" rel="noreferrer noopener" target="_blank">シロナガス的原帖 ↗</a></span><a href="https://github.com/uuutto/animate-still" rel="noreferrer noopener" target="_blank">GitHub 源码 ↗</a><a href="#top">回到顶部 ↑</a></footer>
+<div id="feedback" role="status" aria-live="polite"></div>
+<script src="content.js"></script>
+<script src="client.js"></script>
+</body></html>
