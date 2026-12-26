@@ -26,7 +26,7 @@ function tell(message){
 function save(href,name){
  const a=document.createElement('a');a.href=href;a.download=name;document.body.append(a);a.click();a.remove();
 }
-$$('[data-download]').forEach(b=>b.onclick=()=>save(url('pack'),'插画微动-工具包.zip'));
+$$('[data-download]').forEach(b=>b.onclick=()=>save(url('pack'),'插画转动图工作流-工具包.zip'));
 const offline=$('#offline');
 offline.hidden=embedded;
 async function getFile(path){
@@ -55,7 +55,7 @@ offline.onclick=async()=>{
    .replace('<script src="content.js">'+end,()=>'<script>'+data+end)
    .replace('<script src="client.js">'+end,()=>'<script>'+js+end);
   const file=URL.createObjectURL(new Blob([result],{type:'text/html;charset=utf-8'}));
-  save(file,'让插画动起来.html');
+  save(file,'插画转动图工作流.html');
   setTimeout(()=>URL.revokeObjectURL(file),60000);
  }catch{tell('打包未完成，请联网打开在线教程再试。')}
  finally{label.textContent=text;offline.disabled=false}
@@ -142,5 +142,5 @@ $('#copy').onclick=async()=>{
 $('#txt').onclick=()=>{
  if(!output.value.trim())return tell("请先写下想动的细节。");
  const href=URL.createObjectURL(new Blob([output.value],{type:'text/plain;charset=utf-8'}));
- save(href,'插画微动-'+sec+'秒提示词.txt');setTimeout(()=>URL.revokeObjectURL(href),30000);
+ save(href,'插画转动图工作流-'+sec+'秒提示词.txt');setTimeout(()=>URL.revokeObjectURL(href),30000);
 };
