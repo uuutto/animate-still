@@ -40,6 +40,16 @@
 
 **换图时需要重新定位。** 下面的脚本只适配《港湾夜雨》。处理新图时，让 Codex 按画面重画遮罩、确定固定点并编写对应脚本。发梢、雨雪和倒影适合微动，大幅转身或走路通常需要更多画面信息。
 
+## 保留原来的眨眼，给长发加上风
+
+[试用「长发与眨眼」提示词](https://uuutto.github.io/animate-still/?prompt=hair#prompt) · [查看分层、标定与运行步骤](./animate-still/references/long-hair.md)
+
+附上原图和已经调好的动画脚本。See-through 会生成分层 PSD 和透明部件。按原图标定发根、发梢和遮挡后，Mesh Avatar Studio 的弹簧只驱动长发。原脚本继续绘制眼睛和刘海，合成时逐帧核对指定眼部区域。调风力时可复用拆层结果。
+
+> 用 `$animate-still` 制作这张图。保留原来的眨眼和刘海，让两束长发随风错开摆动，身体、衣领和背景保持静止。先看闭眼和发梢摆到最高处的预览，再导出无声循环。
+
+混合流程另需本地 See-through 权重、兼容的 NVIDIA 显卡、Mesh Avatar Studio 源码和 Node.js。工具包不含第三方模型。普通动图和下方练习仍使用原有依赖。
+
 ## 在本地复现《港湾夜雨》
 
 [下载工具包](https://uuutto.github.io/animate-still/downloads/animate-still.zip)并解压，或克隆本仓库。包内有底图、遮罩和脚本，运行这份示例无需 Codex。

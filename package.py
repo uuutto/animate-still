@@ -9,6 +9,9 @@ FILES = (
     "先读我.md", "通用提示词.txt", "requirements.txt",
     "animate-still/SKILL.md", "animate-still/agents/openai.yaml",
     "animate-still/scripts/check_loop.py",
+    "animate-still/references/long-hair.md",
+    "animate-still/scripts/split_layers.py", "animate-still/scripts/hair_motion.py",
+    "animate-still/scripts/mesh_motion.mjs", "animate-still/scripts/hybrid.py",
     "harbor/harbor.png", "harbor/运动范围.png", "harbor/render.py",
 )
 

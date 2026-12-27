@@ -1,4 +1,4 @@
 interface:
   display_name: "插画转动图工作流"
-  short_description: "从单张插画出发，按图分层制作局部动画并检查无声循环的接缝"
-  default_prompt: "用 $animate-still 把这张插画做成固定镜头的局部循环动画，先预览并修正遮挡，再交付 MP4 和 WebP。"
+  short_description: "按图制作无声循环，保留眨眼，自动拆层并用弹簧驱动长发"
+  default_prompt: "用 $animate-still 把这张插画做成固定镜头的局部循环动画，保留原有眨眼，适用时自动拆层并驱动长发，检查遮挡和接缝后交付 MP4 和 WebP。"

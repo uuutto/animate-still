@@ -92,6 +92,7 @@
   <fieldset><legend>你的画面里有什么？</legend>
    <div class="chips" id="choose">
     <button data-key="auto" aria-pressed="true">自动看图</button>
+    <button data-key="hair" aria-pressed="false">长发与眨眼</button>
     <button data-key="pond" aria-pressed="false">临水微风</button>
     <button data-key="snow" aria-pressed="false">冬日飘雪</button>
     <button data-key="race" aria-pressed="false">迎风的旗</button>
@@ -116,7 +117,7 @@
  <div>
   <div class="kicker">03 <span>动手复现</span></div>
   <h2>从一场小雨开始</h2>
-  <p class="desc">工具包里有《港湾夜雨》的底图、透明遮罩和渲染脚本，还有通用提示词、Codex 技能和接缝检查工具。解压后打开「先读我.md」，试着把雨量调到 60%。</p>
+  <p class="desc">工具包里有《港湾夜雨》的底图、透明遮罩和渲染脚本，还有通用提示词、Codex 技能、长发驱动脚本和接缝检查工具。解压后打开「先读我.md」，试着把雨量调到 60%。</p>
   <div class="downloads">
    <button class="cta get" data-download><svg width="19" height="19" aria-hidden="true"><use href="#down"/></svg>下载工具包 <span class="mono" id="size">ZIP</span></button>
    <button class="link" id="offline"><svg width="17" height="17" aria-hidden="true"><use href="#down"/></svg>保存离线教程</button>
@@ -125,6 +126,7 @@
  </div>
  <div>
   <details open><summary>换一张图，哪些步骤可以复用？</summary><p>选动作、画遮罩、分层合成、检查循环，这四步都可以复用。每张图要重新找轮廓、固定点和遮挡。把新图直接改名覆盖练习底图，雨丝可能会落到人物脸上。</p></details>
+  <details><summary>长发随风摆动时，怎样保留原来的眨眼？</summary><p>在上方选择「长发与眨眼」，把原图和已有脚本一起交给 Codex。See-through 自动拆层，Mesh Avatar Studio 只驱动长发。眼睛和刘海沿用原脚本，导出前逐帧比对眼部。新图需要重新标定发根和遮挡，调风力时可复用拆层。所需模型和环境见工具包中的 <code>long-hair.md</code> 或<a href="https://github.com/uuutto/animate-still/blob/main/animate-still/references/long-hair.md">分步说明</a>。</p></details>
   <details><summary>预览有重影，怎么让 Codex 改？</summary><p>指出位置和发生时机。例如「右上发梢抬起来时，天空还留着旧轮廓。请先补齐被头发挡住的天空，再把发丝叠回去。保留现在的眼睛和水面。」</p></details>
   <details><summary>想经常用这套流程，怎么开始？</summary><p>用 Codex 打开解压后的文件夹，附图并发送「请读取 animate-still/SKILL.md，按它的步骤把这张图做成局部循环动画」。只想尝试一次，复制上面的提示词即可。</p></details>
   <details><summary>可以直接转发这份教程吗？</summary><p>可以分享<a href="https://uuutto.github.io/animate-still/">在线教程链接</a>。离线版是一份独立的 HTML 文件，内嵌压缩预览和工具包。工具包只含《港湾夜雨》的练习底图。分享其他插画和成片前，请确认素材的使用范围。</p></details>

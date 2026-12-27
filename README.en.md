@@ -43,6 +43,16 @@ For repeated use, copy the [skill folder](./animate-still/) to `.agents/skills/a
 
 **Each new image needs its own masks and motion script.** The sample below uses coordinates specific to Harbor Rain. Hair, rain and reflections work well for subtle loops. Walking or turning around usually requires extra views of the subject.
 
+## Animate long hair and keep the original blink
+
+[Try the long-hair prompt (中文)](https://uuutto.github.io/animate-still/?prompt=hair#prompt) · [Setup and rendering guide (中文)](./animate-still/references/long-hair.md)
+
+Supply the original image and your existing animation script. See-through exports a layered PSD and transparent parts. Mark the roots, tips and occlusions for the new image, then use the Mesh Avatar Studio spring solver to move the long strands. Your script still draws the eyes and bangs. The compositor checks the selected eye region against the original animation on every sampled frame before encoding. You can reuse the layers when you adjust the wind.
+
+> Use `$animate-still` to keep the original blink and bangs. Let the two ponytails sway slightly out of sync. Keep the body, collar and background still. Preview the closed eyes and the extremes of the swing before exporting a silent loop.
+
+This optional workflow needs local See-through weights, a compatible NVIDIA GPU, the Mesh Avatar Studio source and Node.js. The ZIP excludes model weights. The Harbor Rain exercise below runs with the original dependencies.
+
 ## Render Harbor Rain locally
 
 [Download and extract the toolkit](https://uuutto.github.io/animate-still/downloads/animate-still.zip) or clone this repository. The sample includes the artwork, mask and renderer. You can run it without Codex.

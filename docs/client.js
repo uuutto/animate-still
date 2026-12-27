@@ -62,6 +62,7 @@ offline.onclick=async()=>{
 };
 const model={
  auto:{tip:"让 Codex 看图选动作。第一次可以只试一处，例如发梢随风轻摆，背景的直线保持笔直。"},
+ hair:{tip:"附上原画和已有的眨眼脚本。先看闭眼时的刘海，再看发梢抬起时露出的背景。只有长发需要重新调风力。",direct:"主动作是长发随风摆动。固定发根和发夹，让不同发束的发梢稍微错开。保留原有眨眼、视线和刘海。若没有旧脚本，按原画眼角绘制眼睑和睫毛。保持头部、嘴角、衣领、身体、背景和镜头固定。预览闭眼帧和摆幅最大的帧。"},
  pond:{title:"风过荷塘",num:"01",note:"两束头发先后扬起，水纹从荷梗后方掠过。",tip:"想象风从一侧吹过。发梢先动，裙边稍晚跟上，水纹只影响水面。",direct:"主动作是发梢随风扬起。固定发根，让前后两束有时间差，裙摆稍后响应。水面有透视压扁的细波和碎光，保护岸线、入水点和人物轮廓。"},
  snow:{title:"雪暮道口",num:"02",note:"远雪落在人物身后，近处的雪花掠过发梢。",tip:"用大小、清晰度和速度表现雪花的远近。避免把头发后面的屋顶和铁轨一起拉弯。",direct:"主动作是分层落雪。细小的远雪被人物遮住，近处偶尔飘过虚焦雪片。长发顺风轻摆，人物可以偶尔眨眼。保持眼神、屋檐和铁轨稳定。"},
  race:{title:"赛道风起",num:"03",note:"旗角和发尾迎风起伏，双手握住的旗杆保持笔直。",tip:"找出支点。风吹动旗子的外缘，握旗的手、旗杆和衣服上的文字应当稳定。",direct:"主动作是旗面受风起伏，从旗杆向外角传递，褶皱明暗跟着变化。长发顺风稍后响应，远处灯光轻微明灭。保护握旗的双手、笔直的旗杆、文字和赛道线。"},
@@ -129,6 +130,9 @@ function refresh(){
 }
 $$('#choose button').forEach(b=>b.onclick=()=>{if(b.dataset.key!==scene){scene=b.dataset.key;choose('#choose button',b);refresh()}});
 $$('#duration button').forEach(b=>b.onclick=()=>{if(+b.dataset.sec!==sec){sec=+b.dataset.sec;choose('#duration button',b);refresh()}});
+const preset=new URLSearchParams(location.search).get('prompt');
+const match=$$('#choose button').find(b=>b.dataset.key===preset);
+if(match){scene=match.dataset.key;choose('#choose button',match)}
 refresh();
 $('#copy').onclick=async()=>{
  if(!output.value.trim())return tell("请先写下想动的细节。");
